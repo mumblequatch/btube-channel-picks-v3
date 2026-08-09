@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B-Tube — Channel Picks v3</title>
+<style>
+  :root{
+    --ink:#16150f; --paper:#f7f4ec; --card:#fffdf8; --rule:#ddd6c6;
+    --mute:#7d7566; --accent:#1f6b4a; --accent-soft:#e6f0e9; --flag:#a55a12;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px 96px}
+  header{padding:56px 0 28px;border-bottom:1px solid var(--rule)}
+  h1{font-size:clamp(34px,6vw,54px);line-height:.98;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
+  .dek{font-size:17px;color:var(--mute);max-width:58ch;margin:0}
+  .bar{position:sticky;top:0;z-index:10;background:rgba(247,244,236,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px;padding:12px 24px;margin:0 -24px}
+  .count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--mute);flex:1}
+  .count b{color:var(--ink);font-size:15px}
+  button{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--ink);
+    background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px}
+  button:hover{background:var(--ink);color:var(--paper)}
+  button.ghost{border-color:var(--rule);color:var(--mute)}
+  button.ghost:hover{background:var(--rule);color:var(--ink)}
+  h2{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--mute);font-weight:600;margin:52px 0 6px;padding-bottom:8px;
+    border-bottom:1px solid var(--rule)}
+  .sub{font-size:13px;color:var(--mute);margin:0 0 16px;font-style:italic;max-width:64ch}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 18px;
+    margin-bottom:12px;display:grid;grid-template-columns:auto 1fr;gap:18px;cursor:pointer;
+    transition:border-color .12s,box-shadow .12s,background .12s}
+  .card:hover{border-color:#bdb4a0}
+  .card.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+  .box{width:28px;height:28px;border:2px solid #b8af9c;border-radius:8px;margin-top:3px;display:grid;
+    place-items:center;flex:none;background:#fff;transition:all .12s}
+  .card.on .box{background:var(--accent);border-color:var(--accent)}
+  .box svg{opacity:0;transition:opacity .12s}
+  .card.on .box svg{opacity:1}
+  .name{font-size:23px;font-weight:750;letter-spacing:-.02em;margin:0 0 4px}
+  .tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;letter-spacing:.1em;
+    color:#a39a86;border:1px solid var(--rule);border-radius:4px;padding:2px 5px;vertical-align:4px;margin-left:8px}
+  .kid{font-family:Georgia,"Iowan Old Style",serif;font-size:17.5px;line-height:1.45;margin:0 0 12px}
+  .meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.65;
+    color:var(--mute);border-top:1px dotted var(--rule);padding-top:10px}
+  .meta .lbl{color:#a39a86;letter-spacing:.06em}
+  .flag{color:var(--flag);display:block;margin-top:5px}
+  .flag::before{content:"▲ ";font-size:9px;vertical-align:1px}
+  a.link{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid rgba(31,107,74,.3)}
+  a.link:hover{border-bottom-color:var(--accent)}
+  .note{margin-top:56px;padding:22px 24px;border:1px dashed var(--rule);border-radius:14px;font-size:15px;color:var(--mute)}
+  .note h3{font-size:15px;color:var(--ink);margin:0 0 8px;font-weight:700}
+  .note p{margin:0 0 12px}
+  .note p:last-child{margin:0}
+  #out{width:100%;margin-top:14px;min-height:150px;padding:14px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;border:1px solid var(--rule);
+    border-radius:10px;background:#fff;color:var(--ink);display:none}
+</style>
+<!-- Plausible Analytics -->
+<script async src="https://plausible.io/js/pa-l22G6JEP7wvc_HwvZWRQ-.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Thirty‑eight for B‑Tube</h1>
+  <p class="dek">Music, world culture, mythology, art, building, history, and the slow beautiful business of making things. Big line is for Benjamin; small print is for Dad. Tags mark carry-overs from earlier passes.</p>
+</header>
+
+<div class="bar">
+  <span class="count"><b id="n">0</b> / 38 picked</span>
+  <button class="ghost" onclick="clearAll()">Clear</button>
+  <button onclick="showList()">Copy picks</button>
+</div>
+
+<textarea id="out" readonly></textarea>
+
+<h2>Music</h2>
+<p class="sub">Performance and instruments rather than theory — he already has the theory lane covered.</p>
+<div id="g1"></div>
+
+<h2>World &amp; mythology</h2>
+<div id="g2"></div>
+
+<h2>History of art</h2>
+<p class="sub">Both of these show the work at full screen and talk about what is actually in front of you. Western art history contains nudity throughout — assume it rather than treating it as a per-channel flag.</p>
+<div id="g3"></div>
+
+<h2>Building, engineering, architecture</h2>
+<div id="g4"></div>
+
+<h2>History, broad strokes</h2>
+<p class="sub">The sharpest tradeoff on the list. Entertaining history on YouTube is overwhelmingly war history, and the funniest channels are the ones that lean into it hardest. Read the flags here more carefully than elsewhere.</p>
+<div id="g5"></div>
+
+<h2>Beautiful processes</h2>
+<div id="g6"></div>
+
+<h2>How things work</h2>
+<div id="g7"></div>
+
+<h2>Cats, Star Wars, Marvel</h2>
+<div id="g8"></div>
+
+<div class="note">
+  <h3>Still empty: graphic novels</h3>
+  <p>Third look, same result. Drawing tutorials pitched at four-year-olds on one side, adult comics-lore review channels on the other. D Tube is the only route.</p>
+</div>
+
+<script>
+const DATA=[
+ {g:'g1',n:'Netherlands Bach Society',r:1,
+  k:'Real musicians playing Bach in beautiful old rooms, filmed close enough to watch their hands.',
+  u:'https://www.youtube.com/@bach',
+  m:'The All of Bach project — the complete works in HD, free, filmed across Europe. Cameras stay on the players. No close second in classical.'},
+ {g:'g1',n:'Voices of Music',r:2,
+  k:'Old, old music played on the strange old instruments it was written for.',
+  u:'https://www.youtube.com/channel/UC9qItJ2Gs8Xfu6y_ERKNsxw',
+  m:'San Francisco early-music ensemble in HD. Theorbos, viols, harpsichords — the instruments look like something out of a myth, which is the hook for a six-year-old.'},
+ {g:'g1',n:'Sound Field',r:2,
+  k:'Musicians taking a song apart to show you why it works.',
+  u:'https://www.youtube.com/channel/UCvMLMyKPomE6kTTL9Kv8Iww',
+  m:'PBS Digital Studios, hosted by working musicians. Classical, jazz, rap, folk and Indigenous music, connected to each other. The bridge from his 8-bit Music Theory habit to actual repertoire.'},
+ {g:'g1',n:'Playing For Change',r:2,
+  k:'One song played by musicians all over the world, stitched into one performance.',
+  u:'https://www.youtube.com/@PlayingForChange',
+  m:'The Song Around the World series. Music and world culture in a single object — you see the instruments and the streets they are played on.'},
+ {g:'g1',n:'Smithsonian Folkways',r:2,
+  k:'Musicians from everywhere, playing and explaining the instruments they grew up with.',
+  u:'https://www.youtube.com/channel/UCWgEWXnFFFeoXMJ766CfDLw',
+  m:'The Smithsonian\u2019s nonprofit label. Sessions from the folk and world archive, artists demonstrating their craft. Institutional, deep, nothing to filter.'},
+ {g:'g1',n:'Wintergatan',r:1,
+  k:'A Swedish man building a machine that plays music with two thousand marbles.',
+  u:'https://www.youtube.com/c/Wintergatan',
+  m:'Music and engineering in one channel, with a build saga running across years.'},
+ {g:'g1',n:'Nahre Sol',r:2,
+  k:'A pianist who shows how a piece of music gets built, note by note.',
+  u:'https://www.youtube.com/channel/UC8R8FRt1KcPiR-rtAflXmeg',
+  m:'[Likely Match] Juilliard-trained composer-pianist, co-host of Sound Field. Channel ID came from a linking video description rather than the channel page — glance before enabling.'},
+
+ {g:'g2',n:'PBS Storied',r:2,
+  k:'Monsters, myths and the stories behind them, from all over the world.',
+  u:'https://www.youtube.com/@pbsstoried',
+  m:'Umbrella for Monstrum (monster mythology), Fate &amp; Fabled (world mythology) and Otherwords (language and writing). Academic hosts, short episodes, every one ends somewhere he can pull a thread.',
+  f:'Monstrum is monster folklore — eerie imagery and legends involving death. Not gore, but not bedtime.'},
+ {g:'g2',n:'NativLang',r:2,
+  k:'Animated stories about how writing and languages were invented.',
+  u:'https://www.youtube.com/user/NativLang',
+  m:'Hand-animated histories of scripts, lost languages and decipherment. Most episodes end with a mystery still open, which is exactly the spur-him-onward shape.'},
+ {g:'g2',n:'Tasting History',r:2,
+  k:'Cooking real recipes from ancient Rome, medieval castles and the Titanic.',
+  u:'https://www.youtube.com/@TastingHistory',
+  m:'Max Miller cooks a historical dish, then spends half the episode on the history around it from primary texts. Food is a fast door into world culture.',
+  f:'Classical art appears in the illustration plates, nudity included.'},
+ {g:'g2',n:'Townsends',r:2,
+  k:'A man in a tricorn hat cooking over a fire exactly the way people did in the 1700s.',
+  u:'https://www.youtube.com/@townsends',
+  m:'Jon Townsend, reenactor, gentle and unhurried. Five-minute episodes on 18th-century cooking, clothing and daily life. Soothing and completely clean.'},
+ {g:'g2',n:'Overly Sarcastic Productions',r:2,
+  k:'Fast, funny animated retellings of myths and legends.',
+  u:'https://www.youtube.com/@OverlySarcasticProductions',
+  m:'The best mythology storytelling on YouTube by a distance, which is why it is here despite the flag.',
+  f:'Their own channel description asks people not to show it to kids and to treat it as TV-14, citing violence, assault and swearing. Do not enable at channel level. Raid it for D Tube.'},
+
+ {g:'g3',n:'Great Art Explained',
+  k:'One famous painting or sculpture per video, taken apart and explained.',
+  u:'https://www.youtube.com/channel/UCePDFpCr78_qmVtpoB1Axaw',
+  m:'James Payne, curator and former gallerist. Fifteen minutes on a single work — the artist\u2019s life, the techniques, why it matters — deliberately free of art-speak. Shown at the Albertina and the National Gallery. The single best art-history channel on YouTube, and the format suits a kid: one thing, looked at properly.'},
+ {g:'g3',n:'Smarthistory',
+  k:'Two people standing in a museum in front of a painting, talking about what they see.',
+  u:'https://www.youtube.com/channel/UC3R-xanNgtoa8b7gpVexVlA',
+  m:'The Center for Public Art History — 500+ contributors from universities and museums, and the most-visited art history resource anywhere. Global rather than Western-only: Mesoamerican, Islamic, African, Asian art alongside the European canon. The conversational format is easy for a kid to sit inside.'},
+
+ {g:'g4',n:'Practical Engineering',
+  k:'Why bridges stand up, why dams hold, what is under the road — with model experiments in a garage.',
+  u:'https://www.youtube.com/@PracticalEngineeringChannel',
+  m:'Grady Hillhouse, licensed civil engineer, started the channel after presenting to his wife\u2019s kindergarten class. He builds tabletop demonstrations of real infrastructure so you can watch a levee fail in a plastic tank. Best fit in this lane for his age.'},
+ {g:'g4',n:'The B1M',
+  k:'How the biggest buildings in the world actually got built.',
+  u:'https://www.youtube.com/@TheB1M',
+  m:'Fred Mills, ex-contractor, high production values. Skyscrapers, tunnels, bridges, megaprojects. Scale is the appeal and it lands immediately with a six-year-old.',
+  f:'Some videos cover collapses and construction disasters. Sober rather than sensational, but they exist.'},
+ {g:'g4',n:'Stewart Hicks',
+  k:'Why buildings look the way they do, and who decided.',
+  u:'https://www.youtube.com/@stewarthicks',
+  m:'Architecture professor at UIC, based in Chicago. Warm and unhurried explanations of the built environment and the history behind it. Talkier than the other two — the stretch pick of this lane, but the one that goes deepest on architecture as a discipline.'},
+
+ {g:'g5',n:'toldinstone',
+  k:'What everyday life was really like in ancient Rome and Greece.',
+  u:'https://www.youtube.com/c/toldinstone',
+  m:'Garrett Ryan, PhD in Greek and Roman history. Short, calm, specific — what Romans ate, how their plumbing worked, what their apartment buildings were like. Answers exactly the questions a curious kid asks and a textbook skips.'},
+ {g:'g5',n:'OverSimplified',
+  k:'Big historical events told fast, with jokes and cartoon drawings.',
+  u:'https://www.youtube.com/channel/UCNIuvl7V8zACPpTmmNIqP2A',
+  m:'The most entertaining history on YouTube and enormously popular with kids. Wars, revolutions, and the consequences of decisions, in a format built for bingeing.',
+  f:'Cartoon war violence throughout, mild profanity, and a suggestive wink at things like Henry VIII\u2019s marriages. The creator deliberately toned the language down for classrooms, but it is not clean.'},
+ {g:'g5',n:'Historia Civilis',
+  k:'Ancient history told with little coloured squares moving around a map.',
+  u:'https://www.youtube.com/channel/UCv_vLHiWVBh_FR9vbeuiY-A',
+  m:'Roman politics and battles rendered as abstract shapes, narrated dryly. Beautiful and unusually clear about cause and effect.',
+  f:'Real stretch for six — dry, talky, and the subject matter is assassinations, civil wars and battle tactics. Listed because the abstraction actually makes violence bloodless, but I would watch one with him first.'},
+
+ {g:'g6',n:'Primitive Technology',r:2,
+  k:'A man in the Australian bush building huts, kilns and tools from mud, stone and fire. Nobody speaks.',
+  u:'https://www.youtube.com/channel/UCAL3JXZSzSm8AlZyD3nQdBA',
+  m:'Silent, captioned, no sponsors, no camera-talk. Every video is a complete process from raw material to finished thing.'},
+ {g:'g6',n:'Corning Museum of Glass',r:2,
+  k:'Glassblowers making bowls, birds and sculptures out of a glowing orange blob.',
+  u:'https://www.youtube.com/channel/UCAmsTmQTOPbSfXs6QIDgGXg',
+  m:'Museum channel: live glassblowing demos, technique explainers, conservation cases. Institutional and clean, and molten glass does the work by itself.'},
+ {g:'g6',n:'Florian Gadsby',r:2,
+  k:'A potter throwing, trimming and glazing pots, filmed very close up.',
+  u:'https://www.youtube.com/@floriangadsby',
+  m:'London ceramicist trained in Ireland and Japan. Long, quiet, meticulous films about process and repetition.'},
+ {g:'g6',n:'Baumgartner Restoration',r:2,
+  k:'Cleaning hundreds of years of dirt off old paintings until the colours come back.',
+  u:'https://www.youtube.com/@BaumgartnerRestoration',
+  m:'Chicago art conservator narrating his own work. The reveal is the whole appeal, and it doubles as a side door into art history.',
+  f:'Religious and classical subjects, nudity included.'},
+ {g:'g6',n:'Sampson Boat Co',r:2,
+  k:'Rebuilding a rotten hundred-year-old sailing boat, plank by plank, over seven years.',
+  u:'https://www.youtube.com/channel/UCg-_lYeV8hBnDSay7nmphUA',
+  m:'Traditional shipwrighting — lofting, bronze casting, caulking — and now the voyage. Long-arc storytelling that rewards coming back.'},
+ {g:'g6',n:"Adam Savage's Tested",r:1,
+  k:'Building real movie props in a day — lightsabers, armour, helmets, spaceships.',
+  u:'https://www.youtube.com/@tested',
+  m:'Star Wars, superheroes and making in one channel, from someone who built miniatures at ILM.',
+  f:'Also covers adult properties (The Boys costume breakdowns) and Savage swears occasionally.'},
+ {g:'g6',n:'Brick Experiment Channel',r:1,
+  k:'LEGO machines that climb, swim, race and break. Nobody talks.',
+  u:'https://www.youtube.com/c/BrickExperimentChannel',
+  m:'Silent, on-screen text only, no commentary or sponsor reads. Still the strongest single fit for how he actually watches.'},
+ {g:'g6',n:'JK Brickworks',r:1,
+  k:'LEGO sculptures that come alive when you turn a crank.',
+  u:'https://www.youtube.com/channel/UCUaiGrBfRCaC6pL7ZnZjWbg',
+  m:'Kinetic automata with the mechanism explained and free instructions posted.'},
+ {g:'g6',n:'Beyond the Brick',r:1,
+  k:'Tours of gigantic LEGO builds that people make.',
+  u:'https://www.youtube.com/@BeyondtheBrick',
+  m:'Convention and interview format — more talking, less spectacle. Weakest LEGO pick; volume only.'},
+
+ {g:'g7',n:'Jared Owen',r:1,
+  k:'3D animations that slice things open — tanks, rockets, castles, the Space Shuttle.',
+  u:'https://www.youtube.com/@JaredOwen',
+  m:'Spectacle-first, never condescending, no risk content. Uploads roughly monthly.'},
+ {g:'g7',n:'Branch Education',r:1,
+  k:'Flies inside a phone, a chip, a mouse to show the tiny machines in there.',
+  u:'https://www.youtube.com/@BranchEducation',
+  m:'Gorgeous 3D teardowns. Abstract subject matter — may land in a year rather than now.'},
+ {g:'g7',n:'Steve Mould',r:1,
+  k:'Strange things that happen with water, chains, magnets and slime.',
+  u:'https://www.youtube.com/channel/UCEIwxahdLz7bap-VDs9h35A',
+  m:'Oxford physicist who also writes childrens science books. Calm and dry, very low risk.'},
+ {g:'g7',n:'Deep Look',r:1,
+  k:'Enormous 4K close-ups of very small creatures.',
+  u:'https://www.youtube.com/channel/UC-3SbfTPJsL8fJAPKiVqBLg',
+  m:'KQED / PBS. Four-minute macro and microscopy episodes.',
+  f:'Parasites, mosquitoes feeding, predation. Occasionally squirmy.'},
+ {g:'g7',n:'Journey to the Microcosmos',r:1,
+  k:'Slow, quiet trips through a microscope to meet things too small to see.',
+  u:'https://www.youtube.com/channel/UCBbnbBWJtwsf0jLGUwX5Q3g',
+  m:'Hank Green and Deboki Chakravarti over microscopy footage. The wind-down channel of the set.'},
+ {g:'g7',n:'The Slow Mo Guys',r:1,
+  k:'Everything, filmed impossibly slowly.',
+  u:'https://www.youtube.com/user/theslowmoguys',
+  m:'Pure spectacle, enormous wow factor.',
+  f:'Ballistics, explosions, deliberate destruction, occasional British profanity. Probably a D Tube case.'},
+
+ {g:'g8',n:'Kitten Lady',r:1,
+  k:'How to look after the very tiniest kittens.',
+  u:'https://www.youtube.com/channel/UC5VvB6tmC4lu_WCx7hE0PZA',
+  m:'Hannah Shaw, neonatal foster rescuer and author. Practical and warm.',
+  f:'Rescue work means some kittens are sick and some do not make it.'},
+ {g:'g8',n:'Star Wars Kids',r:1,
+  k:'Clone Wars, Rebels, LEGO Star Wars and Young Jedi Adventures.',
+  u:'https://www.youtube.com/channel/UCDe7m0POuwkL1gwnQ-FVhMw',
+  m:'Official Lucasfilm kids channel — the one Star Wars channel safe to hand over wholesale.',
+  f:'Clone Wars and Rebels carry animated war violence, and it is a marketing vehicle.'},
+ {g:'g8',n:'Marvel HQ',r:1,
+  k:'Marvel superheroes, made for kids.',
+  u:'https://www.youtube.com/@MarvelHQ',
+  m:'[Likely Match] Official Disney/Marvel kids channel, sourced from Lucasfilm\u2019s own channel description rather than an audit. Check before enabling.'}
+];
+
+const state=new Set();
+function render(){
+  DATA.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='card';
+    const tag=d.r===1?'<span class="tag">PASS 1</span>':(d.r===2?'<span class="tag">PASS 2</span>':'');
+    el.innerHTML=
+      '<div class="box"><svg width="16" height="16" viewBox="0 0 16 16" fill="none">'+
+      '<path d="M3 8.5l3.2 3.2L13 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+      '<div><p class="name">'+d.n+tag+'</p>'+
+      '<p class="kid">'+d.k+'</p>'+
+      '<div class="meta"><span class="lbl">FIT &middot; </span>'+d.m+
+      (d.f?'<span class="flag">'+d.f+'</span>':'')+
+      '<br><a class="link" href="'+d.u+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">open channel &rarr;</a>'+
+      '</div></div>';
+    el.onclick=()=>{
+      if(state.has(i)){state.delete(i);el.classList.remove('on');}
+      else{state.add(i);el.classList.add('on');}
+      document.getElementById('n').textContent=state.size;
+    };
+    document.getElementById(d.g).appendChild(el);
+  });
+}
+function clearAll(){
+  state.clear();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));
+  document.getElementById('n').textContent='0';
+  document.getElementById('out').style.display='none';
+}
+function showList(){
+  const out=document.getElementById('out');
+  out.value=state.size
+    ? [...state].sort((a,b)=>a-b).map(i=>DATA[i].n+'\n'+DATA[i].u).join('\n\n')
+    : 'Nothing picked yet.';
+  out.style.display='block';
+  out.select();
+}
+render();
+</script>
+</div>
+
+<script data-engagement-beacon="7">
+// Blocker-proof engagement beacon — see ~/Scripts/inject_beacon.py
+(function(){
+  var BEACON = 'https://media.thomaswoodrow.com/_e';
+  // The page's own tracking is left alone. These say which Plausible events it
+  // does NOT already fire, so the shim fills the gaps without double-counting.
+  var P_PLAY = true, P_MILESTONES = true, P_CARDS = true;
+  var sent = {};
+  // Plausible milestones keep their own dedupe: the server records every 10%,
+  // but the dashboard still gets 25/50/75 so its existing goals and history
+  // stay comparable. Two ladders, one pass.
+  var sentP = {};
+
+  function plaus(name, props){
+    if (typeof window.plausible === 'function') window.plausible(name, { props: props || {} });
+  }
+
+  function slug(){
+    var parts = location.pathname.split('/').filter(Boolean);
+    var first = parts[0] || 'root';
+    return first.replace(/\.html?$/i, '');
+  }
+  // The code rides on the URL, but only on the page that was actually linked.
+  // Click deeper into the same site and it's gone from location.search — so
+  // fall back to the referring page, which still carries it.
+  function refCode(){
+    var here = new URLSearchParams(location.search).get('ref');
+    if (here) return here;
+    try {
+      if (!document.referrer) return null;
+      var r = new URL(document.referrer);
+      if (r.origin !== location.origin) return null;   // only trust our own pages
+      return r.searchParams.get('ref');
+    } catch (err) { return null; }
+  }
+  // Raw fire — no dedupe. Used by dwell (repeats with a growing total) and
+  // clicks (each distinct link is its own event).
+  function sendRaw(event, pct){
+    try {
+      var q = new URLSearchParams({ e: event, s: slug(), p: String(Math.round(pct || 0)) });
+      var ref = refCode();
+      if (ref) q.set('ref', ref);
+      var u = BEACON + '?' + q.toString();
+      if (navigator.sendBeacon) navigator.sendBeacon(u);
+      else fetch(u, { keepalive: true, mode: 'no-cors' });
+    } catch (err) { /* tracking must never break the page */ }
+  }
+  // Once-per-event — for milestones that should fire exactly once (open, play,
+  // 25/50/75/complete, each card reached).
+  function send(event, pct){
+    if (sent[event]) return;
+    sent[event] = 1;
+    sendRaw(event, pct);
+  }
+
+  send('open', 0);
+
+  // ---- media depth -------------------------------------------------------
+  var st = new WeakMap();
+  function state(el){
+    if (!st.has(el)) st.set(el, { heard: 0, last: null });
+    return st.get(el);
+  }
+  function isMedia(el){ return el && (el.tagName === 'AUDIO' || el.tagName === 'VIDEO'); }
+  // The reel player swaps src via load(); each track counts from zero.
+  document.addEventListener('loadstart', function(e){
+    if (isMedia(e.target)) st.set(e.target, { heard: 0, last: null });
+  }, true);
+  function label(el){ return el.tagName === 'VIDEO' ? 'Video' : 'Audio'; }
+  document.addEventListener('play', function(e){
+    if (!isMedia(e.target)) return;
+    if (!sent.play && P_PLAY) plaus(label(e.target) + ' Play', { page: document.title });
+    send('play', 0);
+  }, true);
+  document.addEventListener('timeupdate', function(e){
+    var el = e.target;
+    if (!isMedia(el) || !isFinite(el.duration) || !el.duration) return;
+    var s = state(el), now = el.currentTime;
+    if (s.last !== null) {
+      // A real gap between timeupdates is small; anything bigger is a seek.
+      // Scale by playbackRate or someone listening at 2x reads as a scrubber.
+      var d = now - s.last, lim = 1.5 * Math.max(1, el.playbackRate);
+      if (d > 0 && d < lim) s.heard += d;
+    }
+    s.last = now;
+    var pct = s.heard / el.duration * 100;
+    // Every 10%. Quartiles are too coarse for long-form: on a 27-minute
+    // chapter the first checkpoint was ~7 minutes in, so anyone who listened
+    // for six minutes reported the same 0% as someone who bounced instantly.
+    [10, 20, 30, 40, 50, 60, 70, 80, 90].forEach(function(m){
+      if (pct < m) return;
+      send(String(m), m);
+    });
+    [25, 50, 75].forEach(function(m){
+      if (pct < m || sentP[m]) return;
+      sentP[m] = 1;
+      if (P_MILESTONES) plaus(label(el) + ' ' + m + '%', { page: document.title });
+    });
+  }, true);
+  document.addEventListener('ended', function(e){
+    if (!isMedia(e.target)) return;
+    if (!sent.complete && P_MILESTONES) plaus(label(e.target) + ' Completed', { page: document.title });
+    send('complete', 100);
+  }, true);
+
+  // ---- deck depth --------------------------------------------------------
+  // Same rule the deck's own Plausible tracking uses: the card whose band
+  // covers the viewport midline. Reports the furthest card reached, and which
+  // card is under the midline right now, for the per-card clock below.
+  //
+  // Three markup shapes, tried in order. This used to be section[data-card]
+  // alone, which is deck-template's shape — the DEPLOYED decks nest a card div
+  // inside a slide section instead, so the selector matched nothing and every
+  // deck recorded zero progress while looking like it worked. (Written without
+  // the literal markup: greps counting slides on a page must not match the
+  // tracker that counts them.)
+  var cards = document.querySelectorAll('section[data-card]');
+  if (!cards.length) cards = document.querySelectorAll('.deck .slide, main .slide');
+  if (!cards.length) cards = document.querySelectorAll('[data-card]');
+  // tickClock is assigned by the clock below. Calling it BEFORE curCard moves is
+  // what makes per-card time mean anything: the clock only wakes every 15s, so
+  // without this the whole interval is credited to whichever card happened to be
+  // on screen when it fired. A first run through the live deck proved it —
+  // 21 cards read, and the seconds landed on cards 17 and 20 alone.
+  var cardSecs = [], curCard = -1, tickClock = function(){};
+  if (cards.length && !/[?&]edit\b/.test(location.search)) {
+    var deepest = 0;
+    var checkCards = function(){
+      var mid = window.innerHeight / 2;
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (r.top > mid || r.bottom < mid) continue;
+        if (i !== curCard) tickClock();     // credit the card being left
+        curCard = i;                       // where the clock accrues
+        if (i + 1 > deepest) {
+          deepest = i + 1;
+          if (P_CARDS) plaus('Card Viewed', { deck: document.title, card: deepest + '/' + cards.length });
+          // One event per card reached. pct is progress through the deck, so a
+          // half-read deck reads as 50 the same way half-heard audio does.
+          send('card' + deepest, deepest / cards.length * 100);
+        }
+        break;                             // one card owns the midline
+      }
+    };
+    addEventListener('scroll', checkCards, { passive: true });
+    addEventListener('resize', checkCards, { passive: true });
+    checkCards();
+  }
+
+  // ---- the activity clock: time on the page, and time per card -----------
+  // One clock drives both. Counts only visible, foregrounded seconds — a
+  // backgrounded tab doesn't accrue time — and attributes each tick to
+  // whichever card is under the viewport midline at that moment, so scrolling
+  // back to re-read a card adds to that card. Beaconed every 15s and on
+  // hide/unload, carrying cumulative totals in p, so the largest value
+  // server-side is the session total. Per-card events are 'cardt<N>'; only
+  // cards whose whole-second total changed are re-sent.
+  (function(){
+    var active = 0, last = Date.now(), visible = !document.hidden, sentSecs = [];
+    function tick(){
+      var now = Date.now(), d = (now - last) / 1000;
+      last = now;
+      // A gap far larger than the 15s cadence means sleep or a stalled timer,
+      // not reading. Dropping it keeps a laptop shut overnight from reading as
+      // eight hours on card 3.
+      if (!visible || d <= 0 || d > 60) return;
+      active += d;
+      if (curCard >= 0) cardSecs[curCard] = (cardSecs[curCard] || 0) + d;
+    }
+    tickClock = tick;   // so a card change settles the clock before moving on
+    function flush(){
+      tick();
+      if (active >= 1) sendRaw('dwell', active);
+      for (var i = 0; i < cardSecs.length; i++) {
+        var s = Math.round(cardSecs[i] || 0);
+        if (s >= 1 && s !== sentSecs[i]) { sentSecs[i] = s; sendRaw('cardt' + (i + 1), s); }
+      }
+    }
+    document.addEventListener('visibilitychange', function(){
+      tick(); visible = !document.hidden; last = Date.now();
+      if (document.hidden) flush();
+    });
+    addEventListener('pagehide', flush);
+    addEventListener('beforeunload', flush);
+    setInterval(flush, 15000);
+  })();
+
+  // ---- outbound clicks: what they clicked --------------------------------
+  // Delegated capture-phase listener on links leaving this page. The event
+  // string carries a short host+path label so the sheet shows WHICH link was
+  // followed. In-page anchors, mailto/tel and non-http schemes are ignored.
+  document.addEventListener('click', function(e){
+    try {
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var raw = a.getAttribute('href') || '';
+      if (/^(#|javascript:|mailto:|tel:|sms:)/i.test(raw)) return;
+      var u; try { u = new URL(a.href, location.href); } catch (_) { return; }
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+      var path = (u.pathname && u.pathname !== '/') ? u.pathname : '';
+      var label = (u.host.replace(/^www\./, '') + path).slice(0, 24);
+      sendRaw('click:' + label, 0);
+    } catch (err) { /* never let tracking break a click */ }
+  }, true);
+})();
+</script>
+</body>
+</html>
